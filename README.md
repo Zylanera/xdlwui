@@ -1,4 +1,4 @@
-# X Downloader – Web UI for gallery-dl
+# X Downloader – Web UI for gallery-dl (xdlwui)
 
 A Flask web interface for automated X/Twitter media downloads via [gallery-dl](https://codeberg.org/mikf/gallery-dl).
 
