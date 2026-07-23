@@ -42,12 +42,12 @@ async function loadStatus() {
 
   const badge = document.getElementById('cookieBadge');
   if (badge) {
-    badge.textContent = d.has_cookies ? '✓ Cookies set – Logged in' : '✗ No cookies set';
+    badge.textContent = d.has_cookies ? '✓ Logged in' : '✗ No cookies';
     badge.className = 'status-badge ' + (d.has_cookies ? 'ok' : 'missing');
   }
 
-  document.getElementById('statFiles').textContent   = d.downloads.files.toLocaleString();
-  document.getElementById('statSize').textContent    = d.downloads.size_human;
+  document.getElementById('statFiles').textContent = d.downloads.files.toLocaleString();
+  document.getElementById('statSize').textContent = d.downloads.size_human;
   document.getElementById('statFolders').textContent = d.downloads.folders;
   document.getElementById('statTracked').textContent = (d.tracked?.accounts?.length || 0);
 
@@ -98,20 +98,20 @@ async function clearCookies() {
 async function downloadBookmarks() {
   const r = await fetch('/api/download/bookmarks', {method:'POST'});
   const d = await r.json();
-  if (d.ok) toast('Bookmarks download started ▶', 'success');
+  if (d.ok) toast('Bookmarks download started', 'success');
   else toast('Error: ' + d.error, 'error');
 }
 
 async function downloadAccount() {
   const account = document.getElementById('accountInput').value.trim().replace('@','');
-  const mode    = document.getElementById('accountMode').value;
+  const mode = document.getElementById('accountMode').value;
   if (!account) return toast('Enter account', 'error');
   const r = await fetch('/api/download/account', {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({account, mode})
   });
   const d = await r.json();
-  if (d.ok) toast(`@${account} download started ▶`, 'success');
+  if (d.ok) toast(`@${account} download started`, 'success');
   else toast('Error: ' + d.error, 'error');
 }
 
@@ -123,7 +123,7 @@ async function downloadUrl() {
     body: JSON.stringify({url})
   });
   const d = await r.json();
-  if (d.ok) toast('URL download started ▶', 'success');
+  if (d.ok) toast('URL download started', 'success');
   else toast('Error: ' + d.error, 'error');
 }
 
@@ -143,38 +143,32 @@ async function startLoop() {
     body: JSON.stringify({interval})
   });
   const d = await r.json();
-  if (d.ok) { updateLoopUI(true); toast(`Loop started (every ${interval} min) ▶`, 'success'); }
+  if (d.ok) { updateLoopUI(true); toast(`Loop started`, 'success'); }
   else toast('Error: ' + d.error, 'error');
 }
 
 async function stopLoop() {
   await fetch('/api/loop/stop', {method:'POST'});
   updateLoopUI(false);
-  toast('Loop stopped ⏹', 'info');
+  toast('Loop stopped', 'info');
 }
 
 function updateLoopUI(running) {
-  const circle    = document.getElementById('loopCircle');
-  const statusTxt = document.getElementById('loopStatusText');
-  const startBtn  = document.getElementById('loopStartBtn');
-  const stopBtn   = document.getElementById('loopStopBtn');
-  const dot       = document.getElementById('loopDot');
-  const label     = document.getElementById('loopLabel');
+  const dot = document.getElementById('loopDot');
+  const label = document.getElementById('loopLabel');
+  const startBtn = document.getElementById('loopStartBtn');
+  const stopBtn = document.getElementById('loopStopBtn');
 
   if (running) {
-    circle?.classList.add('running');
-    if (statusTxt) { statusTxt.textContent = 'Running'; statusTxt.className = 'running'; }
-    if (startBtn) startBtn.style.display = 'none';
-    if (stopBtn)  stopBtn.style.display  = '';
     dot?.classList.add('active');
-    if (label) label.textContent = 'Loop active';
+    if (label) { label.textContent = 'Running'; label.classList.add('running'); }
+    if (startBtn) startBtn.style.display = 'none';
+    if (stopBtn) stopBtn.style.display = '';
   } else {
-    circle?.classList.remove('running');
-    if (statusTxt) { statusTxt.textContent = 'Inactive'; statusTxt.className = ''; }
-    if (startBtn) startBtn.style.display = '';
-    if (stopBtn)  stopBtn.style.display  = 'none';
     dot?.classList.remove('active');
-    if (label) label.textContent = 'Loop inactive';
+    if (label) { label.textContent = 'Inactive'; label.classList.remove('running'); }
+    if (startBtn) startBtn.style.display = '';
+    if (stopBtn) stopBtn.style.display = 'none';
   }
 }
 
@@ -182,15 +176,15 @@ async function loadTracked() {
   const tracked = await (await fetch('/api/tracked')).json();
   const list = document.getElementById('trackedList');
   if (!tracked.accounts || !tracked.accounts.length) {
-    list.innerHTML = '<p class="empty-state">No tracked accounts. Add one above.</p>';
+    list.innerHTML = '<p class="empty-state">No tracked accounts.</p>';
     return;
   }
   list.innerHTML = tracked.accounts.map(a => `
     <div class="tracked-item">
       <span class="tracked-name">@${escHtml(a)}</span>
       <div class="tracked-actions">
-        <button class="btn btn-ghost btn-sm" onclick="downloadAccountDirect('${escHtml(a)}')">⬇ Load Now</button>
-        <button class="btn btn-danger btn-sm" onclick="removeAccount('${escHtml(a)}')">✕</button>
+        <button class="btn-secondary btn-sm" onclick="downloadAccountDirect('${escHtml(a)}')">Load</button>
+        <button class="btn-secondary btn-sm" onclick="removeAccount('${escHtml(a)}')">✕</button>
       </div>
     </div>
   `).join('');
@@ -223,7 +217,7 @@ async function downloadAccountDirect(account) {
     body: JSON.stringify({account, mode:'media'})
   });
   const d = await r.json();
-  if (d.ok) toast(`@${account} download started ▶`, 'success');
+  if (d.ok) toast(`@${account} download started`, 'success');
   else toast('Error: ' + d.error, 'error');
 }
 
@@ -234,9 +228,9 @@ async function browseFiles(folder) {
 
   const bc = document.getElementById('breadcrumb');
   const parts = folder ? folder.split('/').filter(Boolean) : [];
-  let html = `<span class="bc-item" onclick="browseFiles('')">📁 downloads</span>`;
+  let html = `<span class="bc-item" onclick="browseFiles('')">Downloads</span>`;
   let built = '';
-  parts.forEach((p, i) => {
+  parts.forEach((p) => {
     built += (built ? '/' : '') + p;
     const path = built;
     html += `<span class="bc-sep">›</span><span class="bc-item" onclick="browseFiles('${escHtml(path)}')">${escHtml(p)}</span>`;

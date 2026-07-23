@@ -5,63 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>X Downloader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/css/style.css" />
 </head>
 <body>
   <aside class="sidebar">
-    <div class="logo">
-      <span class="logo-icon">𝕏</span>
-      <span class="logo-text">Downloader</span>
-    </div>
+    <div class="logo">𝕏 Downloader</div>
     <nav class="nav">
-      <a href="#" class="nav-item active" data-tab="dashboard">
-        <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        Dashboard
-      </a>
-      <a href="#" class="nav-item" data-tab="cookies">
-        <svg viewBox="0 0 24 24"><path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-        Cookies / Login
-      </a>
-      <a href="#" class="nav-item" data-tab="download">
-        <svg viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-        Download
-      </a>
-      <a href="#" class="nav-item" data-tab="loop">
-        <svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        Auto-Loop
-      </a>
-      <a href="#" class="nav-item" data-tab="tracked">
-        <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-        Tracked Accounts
-      </a>
-      <a href="#" class="nav-item" data-tab="files">
-        <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-        Files
-      </a>
+      <a href="#" class="nav-item active" data-tab="dashboard">Dashboard</a>
+      <a href="#" class="nav-item" data-tab="download">DL Management</a>
+      <a href="#" class="nav-item" data-tab="files">Files</a>
+      
+      <div class="nav-divider"></div>
+      <span class="nav-label">Settings</span>
+      <a href="#" class="nav-item" data-tab="cookies">Cookies / Login</a>
+      <a href="#" class="nav-item" data-tab="loop">Auto-Loop</a>
+      <a href="#" class="nav-item" data-tab="tracked">Tracked Accounts</a>
     </nav>
-    <div class="sidebar-footer">
-      <div class="status-indicator" id="loopBadge">
-        <span class="dot" id="loopDot"></span>
-        <span id="loopLabel">Loop inactive</span>
-      </div>
-    </div>
   </aside>
 
   <main class="main">
     <section class="tab active" id="tab-dashboard">
       <div class="page-header">
         <h1>Dashboard</h1>
-        <p class="subtitle">Overview & Live Log</p>
       </div>
-      <div class="stats-grid" id="statsGrid">
+      
+      <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-value" id="statFiles">–</div>
-          <div class="stat-label">Files total</div>
+          <div class="stat-label">Files Total</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statSize">–</div>
-          <div class="stat-label">Total size</div>
+          <div class="stat-label">Total Size</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statFolders">–</div>
@@ -69,85 +45,43 @@
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statTracked">–</div>
-          <div class="stat-label">Tracked accounts</div>
+          <div class="stat-label">Tracked</div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <span>Live Log</span>
-          <button class="btn btn-ghost btn-sm" onclick="clearLog()">Clear</button>
-        </div>
-        <div class="log-container" id="logContainer"></div>
-      </div>
-
-      <div class="card" id="activeJobsCard">
-        <div class="card-header">Active Jobs</div>
-        <div id="jobsList" class="jobs-list"><p class="empty-state">No active jobs.</p></div>
-      </div>
-    </section>
-
-    <section class="tab" id="tab-cookies">
-      <div class="page-header">
-        <h1>Cookies / Login</h1>
-        <p class="subtitle">X.com session cookies for gallery-dl</p>
-      </div>
-
-      <div class="card">
-        <div class="cookie-status" id="cookieStatus">
-          <div class="status-badge" id="cookieBadge">Checking...</div>
+      <div class="content-area">
+        <div class="section">
+          <div class="section-header">
+            <h2>Live Log</h2>
+            <button class="btn-secondary btn-sm" onclick="clearLog()">Clear</button>
+          </div>
+          <div class="log-container" id="logContainer"></div>
         </div>
 
-        <div class="info-box">
-          <strong>How to get cookies:</strong>
-          <ol>
-            <li>Install <strong>Cookie-Editor</strong> browser extension (Chrome / Firefox)</li>
-            <li>Go to <a href="https://x.com" target="_blank">x.com</a> and log in (Google login works too)</li>
-            <li>Open Cookie-Editor → <strong>Export → Netscape</strong> (or "Export as Header")</li>
-            <li>Paste the complete text below</li>
-          </ol>
-          <p style="margin-top:8px; font-size:12px; opacity:0.7">
-            Alternative: Open DevTools → Application → Cookies → copy values of 
-            <code>auth_token</code> and <code>ct0</code> as <code>auth_token=XXX; ct0=YYY</code>
-          </p>
-        </div>
-
-        <div class="form-group">
-          <label>Paste cookie text</label>
-          <textarea id="cookieInput" placeholder="# Netscape HTTP Cookie File&#10;.x.com TRUE / TRUE 0 auth_token XXXXX&#10;&#10;— OR —&#10;&#10;auth_token=XXXXX; ct0=YYYYY" rows="10"></textarea>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveCookies()">Save Cookies</button>
-          <button class="btn btn-danger" onclick="clearCookies()">Clear Cookies</button>
+        <div class="section">
+          <h2>Active Jobs</h2>
+          <div id="jobsList" class="jobs-list"><p class="empty-state">No active jobs.</p></div>
         </div>
       </div>
     </section>
 
     <section class="tab" id="tab-download">
       <div class="page-header">
-        <h1>Download</h1>
-        <p class="subtitle">Start one-time downloads</p>
+        <h1>DL Management</h1>
       </div>
 
       <div class="download-grid">
-        <div class="card">
-          <div class="card-header">
-            <svg viewBox="0 0 24 24" class="card-icon"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
-            Download Bookmarks
-          </div>
-          <p class="card-desc">All saved bookmarks from your account including images & videos.</p>
-          <button class="btn btn-primary btn-full" onclick="downloadBookmarks()">
-            Load Bookmarks Now
-          </button>
+        <div class="section">
+          <h2>Download Bookmarks</h2>
+          <p class="section-desc">All saved bookmarks from your account including images & videos.</p>
+          <button class="btn-primary" onclick="downloadBookmarks()">Load Bookmarks</button>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <svg viewBox="0 0 24 24" class="card-icon"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-            Download Account
-          </div>
-          <p class="card-desc">All media from any X account.</p>
+        <div class="section">
+          <h2>Download Account</h2>
+          <p class="section-desc">All media from any X account.</p>
           <div class="form-group">
+            <label>Username</label>
             <input type="text" id="accountInput" placeholder="@username or username" />
           </div>
           <div class="form-group">
@@ -158,19 +92,59 @@
               <option value="likes">Likes</option>
             </select>
           </div>
-          <button class="btn btn-primary btn-full" onclick="downloadAccount()">Load Account</button>
+          <button class="btn-primary" onclick="downloadAccount()">Load Account</button>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <svg viewBox="0 0 24 24" class="card-icon"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-            Download URL / Post
-          </div>
-          <p class="card-desc">Single post, thread, or any X URL directly.</p>
+        <div class="section">
+          <h2>Download URL / Post</h2>
+          <p class="section-desc">Single post, thread, or any X URL.</p>
           <div class="form-group">
+            <label>URL</label>
             <input type="text" id="urlInput" placeholder="https://x.com/user/status/..." />
           </div>
-          <button class="btn btn-primary btn-full" onclick="downloadUrl()">Load URL</button>
+          <button class="btn-primary" onclick="downloadUrl()">Load URL</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-files">
+      <div class="page-header">
+        <h1>Files</h1>
+      </div>
+      <div class="content-area">
+        <div class="section">
+          <div class="breadcrumb" id="breadcrumb">
+            <span class="bc-item" onclick="browseFiles('')">Downloads</span>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-cookies">
+      <div class="page-header">
+        <h1>Cookies / Login</h1>
+      </div>
+      <div class="content-area">
+        <div class="section">
+          <div class="status-badge" id="cookieBadge">Checking...</div>
+          
+          <h3>How to get cookies:</h3>
+          <ol class="instructions">
+            <li>Install <strong>Cookie-Editor</strong> extension (<a href="https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm" target="_blank">Chrome</a> / <a href="https://addons.mozilla.org/firefox/addon/cookie-editor/" target="_blank">Firefox</a>)</li>
+            <li>Go to <a href="https://x.com" target="_blank">x.com</a> and log in</li>
+            <li>Click Cookie-Editor → <strong>Export → Netscape</strong></li>
+            <li>Paste below</li>
+          </ol>
+
+          <div class="form-group">
+            <label>Cookie text</label>
+            <textarea id="cookieInput" placeholder="# Netscape HTTP Cookie File&#10;.x.com TRUE / TRUE 0 auth_token XXXXX" rows="8"></textarea>
+          </div>
+          <div class="btn-group">
+            <button class="btn-primary" onclick="saveCookies()">Save Cookies</button>
+            <button class="btn-secondary" onclick="clearCookies()">Clear Cookies</button>
+          </div>
         </div>
       </div>
     </section>
@@ -178,38 +152,35 @@
     <section class="tab" id="tab-loop">
       <div class="page-header">
         <h1>Auto-Loop</h1>
-        <p class="subtitle">Automatically download new content</p>
       </div>
-
-      <div class="card">
-        <div class="loop-status-big" id="loopStatusBig">
-          <div class="loop-circle" id="loopCircle">
-            <svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      <div class="content-area">
+        <div class="section">
+          <div class="loop-status" id="loopStatus">
+            <span class="loop-dot" id="loopDot"></span>
+            <span id="loopLabel">Inactive</span>
           </div>
-          <div id="loopStatusText">Inactive</div>
-        </div>
 
-        <div class="form-group">
-          <label>Interval (minutes between cycles)</label>
-          <input type="number" id="loopInterval" value="30" min="5" max="1440" />
-        </div>
+          <div class="form-group">
+            <label>Interval (minutes)</label>
+            <input type="number" id="loopInterval" value="30" min="5" max="1440" />
+          </div>
 
-        <div class="form-group">
-          <label class="checkbox-label">
-            <input type="checkbox" id="loopBookmarks" checked />
-            Auto-load bookmarks
-          </label>
-        </div>
+          <div class="form-group">
+            <label class="checkbox">
+              <input type="checkbox" id="loopBookmarks" checked />
+              Auto-load bookmarks
+            </label>
+          </div>
 
-        <div class="info-box" style="margin-bottom:16px">
-          <strong>What the loop does:</strong><br />
-          In each cycle, your bookmarks (if enabled) and all tracked accounts are checked. 
-          New media is downloaded automatically. Already downloaded files are skipped.
-        </div>
+          <p style="font-size: 13px; color: #666; margin: 16px 0;">
+            In each cycle, your bookmarks (if enabled) and all tracked accounts are checked. 
+            New media is downloaded automatically.
+          </p>
 
-        <div class="btn-row">
-          <button class="btn btn-success" id="loopStartBtn" onclick="startLoop()">▶ Start Loop</button>
-          <button class="btn btn-danger" id="loopStopBtn" onclick="stopLoop()" style="display:none">⏹ Stop Loop</button>
+          <div class="btn-group">
+            <button class="btn-primary" id="loopStartBtn" onclick="startLoop()">Start Loop</button>
+            <button class="btn-secondary" id="loopStopBtn" onclick="stopLoop()" style="display:none">Stop Loop</button>
+          </div>
         </div>
       </div>
     </section>
@@ -217,28 +188,15 @@
     <section class="tab" id="tab-tracked">
       <div class="page-header">
         <h1>Tracked Accounts</h1>
-        <p class="subtitle">Accounts are automatically checked in the auto-loop</p>
       </div>
-
-      <div class="card">
-        <div class="form-group inline-form">
-          <input type="text" id="addAccountInput" placeholder="Add @username..." />
-          <button class="btn btn-primary" onclick="addAccount()">Add</button>
+      <div class="content-area">
+        <div class="section">
+          <div class="form-group inline">
+            <input type="text" id="addAccountInput" placeholder="Add @username..." />
+            <button class="btn-primary" onclick="addAccount()">Add</button>
+          </div>
+          <div id="trackedList" class="tracked-list"></div>
         </div>
-        <div id="trackedList" class="tracked-list"></div>
-      </div>
-    </section>
-
-    <section class="tab" id="tab-files">
-      <div class="page-header">
-        <h1>Files</h1>
-        <p class="subtitle">Downloaded media</p>
-      </div>
-      <div class="card">
-        <div class="breadcrumb" id="breadcrumb">
-          <span class="bc-item" onclick="browseFiles('')">📁 downloads</span>
-        </div>
-        <div id="fileList" class="file-list"></div>
       </div>
     </section>
   </main>
